@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do List</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-check-double"></i>
+                <h1>TaskMaster</h1>
+            </div>
+
+            <div class="categories-section">
+                <h2>Categories</h2>
+                <ul class="category-list" id="category-list">
+                    <!-- Categories injected here -->
+                    <li class="active" data-id="all">
+                        <span class="cat-name"><i class="fa-solid fa-layer-group"></i> All Tasks</span>
+                        <span class="cat-count">0</span>
+                    </li>
+                </ul>
+                <button id="add-category-btn" class="add-cat-btn">
+                    <i class="fa-solid fa-plus"></i> New Category
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button id="sidebar-toggle" class="mobile-only"><i class="fa-solid fa-bars"></i></button>
+                <div class="search-container">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+
+                <div class="header-actions">
+                    <div class="filter-dropdown">
+                        <select id="filter-select">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="sort-dropdown">
+                        <select id="sort-select">
+                            <option value="manual">Manual</option>
+                            <option value="newest">Newest First</option>
+                            <option value="date">Due Date</option>
+                            <option value="priority">Priority</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h2 id="current-view-title">All Tasks</h2>
+                    <button id="add-task-btn" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </div>
+
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks injected here -->
+                    <div class="empty-state" id="empty-state">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <p>No tasks found. Start by adding one!</p>
+                    </div>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Task</h2>
+                <span class="close-modal" id="close-modal">&times;</span>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-title">Title</label>
+                    <input type="text" id="task-title" required placeholder="e.g., Buy groceries">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" placeholder="Details..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                        <!-- Options populated via JS -->
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" id="cancel-task-btn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content small-modal">
+            <div class="modal-header">
+                <h2>Add Category</h2>
+                <span class="close-modal" id="close-cat-modal">&times;</span>
+            </div>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="cat-title">Category Name</label>
+                    <input type="text" id="cat-title" required placeholder="e.g., Work">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" id="cancel-cat-btn">Cancel</button>
+                    <button type="submit" class="save-btn">Add Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
